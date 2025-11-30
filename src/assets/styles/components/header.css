@@ -1,0 +1,232 @@
+
+
+.header {
+    width: 100%;
+    background: rgba(235, 229, 216, 0.98);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 8px 0;
+    transition: var(--transition);
+    font-family: var(--font-primary);
+  }
+  
+  .header.scrolled {
+    background: rgba(235, 229, 216, 0.98);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    padding: 4px 0;
+  }
+  
+  .header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    height: 70px;
+  }
+  
+  .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  
+  
+  .logo:hover {
+    transform: scale(1.05);
+  }
+  
+  .logo-container img {
+    height: 40px;
+    width: auto;
+    transition: var(--transition);
+  }
+  
+  .nav-spacer {
+    width: 1px;
+    height: 24px;
+    background: rgba(0, 0, 0, 0.1);
+    margin: 0 20px;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+  }
+  
+  .nav-link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width 0.3s ease;
+  }
+  
+  .nav-link:hover {
+    color: var(--color-primary);
+  }
+  
+  .nav-link:hover::after {
+    width: 100%;
+  }
+  
+  .nav-link.active {
+    color: var(--color-primary);
+  }
+  
+  .nav-link.active::after {
+    width: 100%;
+  }
+  
+  .mobile-menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    display: none;
+  }
+  
+  .mobile-menu-btn:hover {
+    background-color: rgba(var(--color-primary-rgb, 16, 56, 24), 0.1);
+  }
+  
+  .mobile-menu-btn:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  
+  .hamburger-icon {
+    display: block;
+    color: #333;
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+  }
+  
+  .mobile-menu-btn.open .hamburger-icon {
+    transform: rotate(90deg);
+  }
+
+  @media (max-width: 768px) {
+    .header-container {
+      height: 60px;
+      padding: 0 15px;
+    }
+  
+    .mobile-menu-btn {
+      display: block;
+    }
+  
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: rgba(235, 229, 216, 0.98);
+      text-align: center;
+      gap: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+    }
+  
+    .nav-links.open {
+      display: flex;
+      animation: slideDown 0.3s ease;
+    }
+  
+    .nav-link {
+      padding: 15px 20px;
+      font-size: 1rem;
+      border-bottom: 1px solid rgba(16, 56, 24, 0.1);
+      background: rgba(255, 255, 255, 0.1);
+      margin: 0 15px;
+      border-radius: 8px;
+    }
+  
+    .nav-link:last-child {
+      border-bottom: none;
+    }
+  
+   
+  
+    .nav-link::after {
+      display: none;
+    }
+  
+    .logo-container img {
+      height: 35px;
+    }
+  
+
+    #about,
+    #products,
+    #testing {
+      scroll-margin-top: 80px;
+    }
+  }
+  
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .header-container {
+      padding: 0 10px;
+    }
+  
+    .logo-container img {
+      height: 32px;
+    }
+  
+    .nav-link {
+      padding: 12px 15px;
+      font-size: 0.9rem;
+      margin: 0 10px;
+    }
+  
+    #about,
+    #products,
+    #testing {
+      scroll-margin-top: 70px;
+    }
+  }
+  
+  @media (min-width: 769px) {
+    #about,
+    #products,
+    #testing {
+      scroll-margin-top: 20px;
+    }
+  }

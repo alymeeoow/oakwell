@@ -1,46 +1,55 @@
-@import "tailwindcss";
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@import '../src/assets/styles/components/header.css';
+@import '../src/assets/styles/components/buttons.css';
+
+
+@import '../src/assets/styles/sections/hero.css';
+
+
+
+
+:root {
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --color-primary: #103818;
+  --color-secondary: #4d6b50;
+  --color-accent: #10b981;
+  --shadow-light: 0 6px 20px rgba(16, 56, 24, 0.08);
+  --border-radius: 16px;
+  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 3. Base Reset */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html, body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden; 
-}
-
 body {
-  width: 100vw;
-  height: 100vh;
-  background-color: #e6dfd2;
-}
-
-#root {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden; 
-}
-
-html {
-  scroll-behavior: smooth;
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 
-.container, section, div {
-  max-width: 100%;
+.section-padding {
+  padding: 80px 0;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
 }
 
 
-img, video, iframe, canvas, svg {
-  max-width: 100%;
-  height: auto;
+.card-base {
+  background: white;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  box-shadow: var(--shadow-light);
 }
 
 
-p, h1, h2, h3, h4, h5, h6 {
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}

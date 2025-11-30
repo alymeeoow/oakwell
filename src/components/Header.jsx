@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import "../assets/styles/header.css";
+
+
 import GetQuoteModal from "./requestQuoteForm";
 
 import OakwellLogo from "../assets/images/logos/logo1.png"
 import OakwellLogoWord from "../assets/images/logos/nameOnly1.png"
-1
+
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false); 
@@ -46,19 +47,19 @@ const Header = () => {
 
   return (
     <>
-      <header className="header-oak">
-        <div className="container-nav-oak">
-          <Link to="/" className="logo-oak" onClick={handleNavClick}>
-            <div className="logo-container-oak">
-              <img src={OakwellLogo} alt="Oakwell Logo" className="left-side-oak" />
-              <img src={OakwellLogoWord} alt="Oakwell Logo" className="right-side-oak"></img>
+      <header className="header">
+        <div className="header-container">
+          <Link to="/" className="logo" onClick={handleNavClick}>
+            <div className="logo-container">
+              <img src={OakwellLogo} alt="Oakwell Logo" />
+              <img src={OakwellLogoWord} alt="Oakwell Logo" />
             </div>
           </Link>
 
-          <nav className={`nav-links-oak ${menuOpen ? "open-oak" : ""}`}>
+          <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
        
             <button 
-              className="nav-link-oak"
+              className="nav-link"
               onClick={() => handleSectionClick('about')}
               style={{ 
                 background: 'none', 
@@ -73,7 +74,7 @@ const Header = () => {
             </button>
 
             <button 
-              className="nav-link-oak"
+              className="nav-link"
               onClick={() => handleSectionClick('products')}
               style={{ 
                 background: 'none', 
@@ -88,7 +89,7 @@ const Header = () => {
             </button>
 
             <button 
-              className="nav-link-oak"
+              className="nav-link"
               onClick={() => handleSectionClick('testing')}
               style={{ 
                 background: 'none', 
@@ -103,20 +104,23 @@ const Header = () => {
             </button>
        
         
-            <Link to="/shop" className="nav-link-oak" onClick={handleNavClick}>
+            <Link to="/shop" className="nav-link" onClick={handleNavClick}>
               Shop
             </Link>
             
-            <div className="nav-spacer-oak"></div>
+            <div className="nav-spacer"></div>
 
-            <button className="get-quote-btn" onClick={handleOpenQuoteModal}>
+            <button className="header-cta-btn" onClick={handleOpenQuoteModal}>
               Get Quote
             </button>
           </nav>
 
-          <button className="menu-btn-oak" onClick={() => setMenuOpen(!menuOpen)}>
+          <button 
+            className={`mobile-menu-btn ${menuOpen ? "open" : ""}`} 
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
             <svg
-              className="hamburger-oak"
+              className="hamburger-icon"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
